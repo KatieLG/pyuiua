@@ -51,6 +51,9 @@ pub fn uiua_value_to_pyobject<'py>(py: Python<'py>, value: &Value) -> PyResult<B
         Value::Box(arr) => convert!(arr, {
             uiua_value_to_pyobject(py, &arr.elements().next().unwrap().0)
         }),
+        Value::Mv(_) => Err(PyErr::new::<pyo3::exceptions::PyTypeError, _>(
+            "Cannot convert Uiua multivector to a Python value",
+        )),
     }
 }
 

@@ -31,7 +31,7 @@ impl PyUiua {
 
     /// Push a Python value onto the stack
     fn push<'py>(&mut self, py: Python<'py>, value: &Bound<'py, PyAny>) -> PyResult<()> {
-        let uiua_value = pyobject_to_uiua_value(py, value, &self.uiua)?;
+        let uiua_value = pyobject_to_uiua_value(py, value)?;
         self.uiua.push(uiua_value);
         Ok(())
     }

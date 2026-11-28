@@ -19,7 +19,7 @@ pub fn eval<'py>(
 
     // Push in reverse order to align with Uiua's right to left arg consumption
     for arg in args.iter().rev() {
-        let uiua_value = pyobject_to_uiua_value(py, &arg, &uiua)?;
+        let uiua_value = pyobject_to_uiua_value(py, &arg)?;
         uiua.push(uiua_value);
     }
 

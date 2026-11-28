@@ -8,7 +8,7 @@ Example:
     >>> uiua = Uiua()
     >>> uiua.run("+ 1 2")
     >>> uiua.pop()
-    3
+    3.0
 """
 
 from typing import TypeAlias
@@ -18,15 +18,20 @@ UiuaValue: TypeAlias = int | float | str | bytes | complex | list["UiuaValue"]
 
 Can be:
 
-- int: (converts to Uiua Num/f64)
+- int: (converts to a Uiua byte if 0-255, otherwise Num/f64)
 
 - float: (converts to Uiua Num/f64)
 
+- complex: (converts to Uiua Complex)
+
 - str: (converts to a Uiua Char array)
 
-- list: lists for flat or multi-dimensional arrays
+- bytes: (converts to a Uiua byte array)
 
-Mixed int/float lists are converted to a float array in Uiua.
+- list: lists for flat or multi-dimensional arrays, or box arrays if heterogeneous
+
+Mixed int/float lists are converted to a float array in Uiua. Uiua numbers come back as
+float and bytes as int.
 """
 
 class UiuaError(RuntimeError):
@@ -58,7 +63,7 @@ class Uiua:
         >>> u.push([1, 2, 3, 4, 5])
         >>> u.run("/+") # Sum the array
         >>> u.pop()
-        15
+        15.0
     """
 
     def __init__(self) -> None:
@@ -106,7 +111,7 @@ class Uiua:
             >>> u.pop()
             42
             >>> u.pop()  # Stack is empty
-            UiuaError: Failed to pop from stack: No values on stack
+            UiuaError: <builtin>: Missing argument 1
         """
         ...
 
@@ -145,7 +150,7 @@ class Uiua:
             >>> u.push(3)
             >>> u.run("+")  # Add top two values
             >>> u.pop()
-            8
+            8.0
         """
         ...
 
@@ -211,11 +216,11 @@ def eval(code: str, *args: UiuaValue) -> UiuaValue | tuple[UiuaValue, ...] | Non
 
     Example:
         >>> pyuiua.eval("+ 1 2")
-        3
+        3.0
         >>> pyuiua.eval("/+", [1, 2, 3, 4, 5])
-        15
+        15.0
         >>> pyuiua.eval("∩+", 1, 2, 3, 4)
-        (3, 7)
+        (3.0, 7.0)
     """
     ...
 

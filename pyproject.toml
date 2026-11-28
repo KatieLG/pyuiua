@@ -1,6 +1,6 @@
 [project]
 name = "pyuiua"
-version = "0.0.9"
+version = "0.0.10"
 description = "Python bindings for the Uiua programming language."
 license = { file = "LICENSE" }
 authors = [{ name = "Katie Gardner" }]
@@ -34,15 +34,15 @@ features = ["pyo3/extension-module"]
 include = ["pyuiua.pyi", "py.typed"]
 
 [build-system]
-requires = ["maturin>=1.9,<2.0"]
+requires = ["maturin>=1.16,<2.0"]
 build-backend = "maturin"
 
 [dependency-groups]
 dev = [
-    "pytest>=7.0",
-    "maturin>=1.9",
-    "ruff>=0.14.6",
-    "ty>=0.0.1a27",
+    "pytest>=9.2.0",
+    "maturin>=1.16.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.112",
 ]
 
 [tool.ruff]

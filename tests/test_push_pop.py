@@ -72,6 +72,21 @@ def test_push_string_arrays(uiua: Uiua, value: str | list[UiuaValue]) -> None:
     assert uiua.pop() == value
 
 
+@pytest.mark.parametrize(
+    "value,expected_shape",
+    [
+        ([[1, 2], [300, 4]], [2, 2]),  # byte and number rows combine into one array
+        ([[1, 2], [3]], [2]),  # ragged rows become a box array
+        ([[1, 2], ["a", "b"]], [2]),  # number and char rows become a box array
+    ],
+)
+def test_push_nested_lists(uiua: Uiua, value: list[UiuaValue], expected_shape: list[int]) -> None:
+    uiua.push(value)
+    uiua.run("△.")
+    assert uiua.pop() == expected_shape
+    assert uiua.pop() == value
+
+
 @pytest.mark.parametrize("unsupported", [{"key": "value"}, object(), {1, 2, 3}])
 def test_push_unsupported_type(uiua: Uiua, unsupported: dict | object | set) -> None:
     with pytest.raises(TypeError):

@@ -21,10 +21,10 @@ or see dev setup below for building from source
 ```python
 import pyuiua
 
-pyuiua.eval("+ 1 2")           # 3
-pyuiua.eval("/+", [1, 2, 3])   # 6
-pyuiua.eval("/×⇡₁10")          # 3628800 (10 factorial)
-pyuiua.eval("∩+", 1, 2, 3, 4)  # (3, 7)
+pyuiua.eval("+ 1 2")  # 3.0
+pyuiua.eval("/+", [1, 2, 3])  # 6.0
+pyuiua.eval("/×⇡₁10")  # 3628800.0 (10 factorial)
+pyuiua.eval("∩+", 1, 2, 3, 4)  # (3.0, 7.0)
 ```
 
 ### Persisted instance
@@ -38,19 +38,19 @@ uiua = pyuiua.Uiua()
 uiua.push(10)
 uiua.push(20)
 uiua.run("+")
-print(uiua.pop())  # 30
+print(uiua.pop())  # 30.0
 
 # Work with arrays
 uiua.push([1, 2, 3, 4, 5])
 uiua.run("/+")
-print(uiua.pop())  # 15
+print(uiua.pop())  # 15.0
 
 # Inspect the stack
 uiua.push(1)
 uiua.push(2)
 uiua.push(3)
 print(uiua.stack())  # [1, 2, 3]
-print(len(uiua))     # 3
+print(len(uiua))  # 3
 
 # Clear the stack
 uiua.clear()
@@ -75,35 +75,38 @@ The conversion of types is currently lossy. Both arrays and boxes convert to lis
 to an array if they're homogeneous with a well-defined shape, otherwise a box. As a result, a box in Uiua of homogeneous
 values will become an array when converted to python and back.
 
-- **Currently supports**: most scalars, multidimensional arrays, and boxed arrays
-- **Does not yet support**: maps, functions, or user-defined types
+- **Currently supports**: numbers, bytes, chars, complex numbers, multidimensional arrays, and boxed arrays
+- **Does not yet support**: maps, multivectors, functions, or user-defined types
 
 ### Uiua → Python
 
-| Uiua Type                 | Python Type      |
-| ------------------------- | ---------------- |
-| Scalar number             | `int` or `float` |
-| Scalar char               | `str`            |
-| Scalar byte               | `int`            |
-| 1D Array                  | `list`           |
-| Multi-dimensional Array   | Nested `list`    |
-| Box Array (heterogeneous) | `list`           |
+| Uiua Type                   | Python Type   |
+| --------------------------- | ------------- |
+| Scalar number               | `float`       |
+| Scalar byte                 | `int`         |
+| Scalar complex              | `complex`     |
+| Scalar char / 1D char array | `str`         |
+| 1D Array                    | `list`        |
+| Multi-dimensional Array     | Nested `list` |
+| Box Array (heterogeneous)   | `list`        |
 
 ### Python → Uiua
 
-| Python Type            | Uiua Type              |
-| ---------------------- | ---------------------- |
-| `int`                  | Scalar number          |
-| `float`                | Scalar number          |
-| `str`                  | Character array/string |
-| `list` (homogeneous)   | Array                  |
-| `list` (heterogeneous) | Box Array              |
+| Python Type            | Uiua Type                         |
+| ---------------------- | --------------------------------- |
+| `int`                  | Byte if 0–255, otherwise number   |
+| `float`                | Scalar number                     |
+| `complex`              | Scalar complex                    |
+| `str`                  | Character array/string            |
+| `bytes`                | Byte array                        |
+| `list` (homogeneous)   | Array                             |
+| `list` (heterogeneous) | Box Array                         |
 
 ## Development
 
 ### Requirements
 
-- [rustup](https://rustup.rs/) (Rust installer)
+- [rustup](https://rustup.rs/) (Rust installer), with Rust 1.92 or newer
 - [uv](https://github.com/astral-sh/uv) (Python package manager)
 
 ### Set-up
