@@ -47,4 +47,5 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["*.md"]
 lint.select = ["B", "C4", "PLC", "F", "ANN", "I", "TID", "RET", "SIM"]

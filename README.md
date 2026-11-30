@@ -21,9 +21,9 @@ or see dev setup below for building from source
 ```python
 import pyuiua
 
-pyuiua.eval("+ 1 2")  # 3.0
-pyuiua.eval("/+", [1, 2, 3])  # 6.0
-pyuiua.eval("/×⇡₁10")  # 3628800.0 (10 factorial)
+pyuiua.eval("+ 1 2")           # 3.0
+pyuiua.eval("/+", [1, 2, 3])   # 6.0
+pyuiua.eval("/×⇡₁10")          # 3628800.0 (10 factorial)
 pyuiua.eval("∩+", 1, 2, 3, 4)  # (3.0, 7.0)
 ```
 
@@ -50,7 +50,7 @@ uiua.push(1)
 uiua.push(2)
 uiua.push(3)
 print(uiua.stack())  # [1, 2, 3]
-print(len(uiua))  # 3
+print(len(uiua))     # 3
 
 # Clear the stack
 uiua.clear()
